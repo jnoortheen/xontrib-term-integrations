@@ -42,6 +42,24 @@ set_user_var('my_term_user_var','value_of_my_term_user_var')
 
 You can disable registering the alias with a `$XONTRIB_TERM_INTEGRATIONS_SKIP_ALIAS = True`
 
+## Command durations & notifications
+
+Long-running command duration reporting and terminal OSC desktop notifications are automatically enabled when `term_integration` is loaded:
+
+- **`{long_cmd_duration}` prompt field**: Add `{long_cmd_duration}` to `$PROMPT` or `$RIGHT_PROMPT` to display the execution duration of commands that exceed `$XONTRIB_CD_LONG_DURATION`:
+
+  ```xsh
+  $RIGHT_PROMPT = '{long_cmd_duration: ⌛{}}'
+  $XONTRIB_CD_LONG_DURATION = 5  # seconds (default)
+  xontrib load term_integration
+  ```
+
+- **Terminal notifications**: When a command finishes after more than `$XONTRIB_CD_LONG_DURATION` seconds, a desktop notification is emitted via the terminal's OSC protocol (set `$XONTRIB_CD_TRIGGER_NOTIFICATION = False` to disable):
+  - **Kitty**: OSC 99 with `o=unfocused` (only shown when the terminal window is unfocused)
+  - **Ghostty & WezTerm**: OSC 777 (`notify;title;message`)
+  - **iTerm2 & generic fallback**: OSC 9 (`title -> message`)
+  - **tmux**: Automatically wrapped in DCS passthrough when `$TMUX` is set (requires `set -g allow-passthrough on` in `tmux.conf`).
+
 ## Contributing
 
 Please make sure that you
