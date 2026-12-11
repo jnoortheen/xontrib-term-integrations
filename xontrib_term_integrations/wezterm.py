@@ -17,7 +17,7 @@ import sys
 
 from xonsh.built_ins import XSH
 
-from . import semantic_prompt, utils
+from . import cmd_durations, semantic_prompt, utils
 
 env = XSH.env or {}
 evalx = XSH.builtins.evalx
@@ -136,3 +136,5 @@ if not _skip_all:
             XSH.env[prompt] = semantic_prompt.ShellIntegrationPrompt(
                 XSH.env, prompt_name=prompt, extend=True, ext_opt=opt
             )
+
+    cmd_durations.set_notifier(cmd_durations.notify_osc777)

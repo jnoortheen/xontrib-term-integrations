@@ -1,6 +1,6 @@
 from xonsh.built_ins import XSH
 
-from . import utils
+from . import cmd_durations, utils
 from .semantic_prompt import ShellIntegrationPrompt
 
 
@@ -29,3 +29,4 @@ def onpostinit(**__):
 
 
 XSH.env["PROMPT"] = ShellIntegrationPrompt(XSH.env)
+cmd_durations.set_notifier(cmd_durations.notify_osc9)

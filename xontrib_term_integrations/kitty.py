@@ -1,7 +1,7 @@
 from xonsh.built_ins import XSH
 from xonsh.completers.completer import add_one_completer
 
-from . import kitty_completions, utils
+from . import cmd_durations, kitty_completions, utils
 from .semantic_prompt import ShellIntegrationPrompt
 
 
@@ -38,4 +38,5 @@ def ps2_multiline_prompt():
 XSH.env["PROMPT"] = ShellIntegrationPrompt(XSH.env)
 XSH.env["MULTILINE_PROMPT"] = ps2_multiline_prompt
 
+cmd_durations.set_notifier(cmd_durations.notify_osc99)
 add_one_completer("kitty", kitty_completions.xonsh_complete, loc="<import")

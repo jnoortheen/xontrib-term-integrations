@@ -3,7 +3,7 @@ from functools import wraps
 
 from xonsh.built_ins import XSH
 
-from . import utils
+from . import cmd_durations, utils
 from .semantic_prompt import ShellIntegrationPrompt, line_new_cmd_new
 
 ghostty_shell_features = XSH.env["GHOSTTY_SHELL_FEATURES"].split(",")
@@ -43,3 +43,4 @@ def get_adjusted_prompt(prompt_function):
 
 
 XSH.env["PROMPT"] = get_adjusted_prompt(ShellIntegrationPrompt(XSH.env))
+cmd_durations.set_notifier(cmd_durations.notify_osc777)

@@ -2,10 +2,14 @@ import os
 
 from xonsh.built_ins import XSH
 
+from xontrib_term_integrations import cmd_durations
+
 # don't export any to xonsh context
 __all__ = ()
 
 env = XSH.env or {}
+
+cmd_durations.register_prompt_field()
 
 # load during interactive sessions only
 if env.get("XONSH_INTERACTIVE", False):
@@ -24,9 +28,15 @@ if env.get("XONSH_INTERACTIVE", False):
             import xontrib_term_integrations.wezterm  # noqa
 
             # todo: fails in a root shell https://github.com/wez/wezterm/issues/3114
-        elif ("ghostty" in TERM) or ("ghostty" in TERMINFO) or ("ghostty" in TERM_PROGRAM):
+        elif (
+            ("ghostty" in TERM)
+            or ("ghostty" in TERMINFO)
+            or ("ghostty" in TERM_PROGRAM)
+        ):
             import xontrib_term_integrations.ghostty  # noqa
         else:
             # fallback
             # if "iTerm" in os.getenv("TERM_PROGRAM", ""):
             import xontrib_term_integrations.iterm2  # noqa
+
+        cmd_durations.register_notification_hook()

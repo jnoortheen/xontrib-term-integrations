@@ -107,6 +107,38 @@ def write_to_out(code: str):
     sys.stdout.flush()
 
 
+def write_maybe_tmux(code: str) -> None:
+    if XSH.env and XSH.env.get("TMUX"):
+        write_dcs_cmd(f"tmux;{esc_esc(code)}")
+    else:
+        write_to_out(code)
+
+
+def term_osc9_notify(message: str) -> str:
+    return f"{Codes.OSC}9;{message}{Codes.BEL}"
+
+
+def term_osc777_notify(title: str, message: str) -> str:
+    return f"{Codes.OSC}777;notify;{title};{message}{Codes.ST}"
+
+
+def write_osc9_notify(message: str) -> None:
+    write_maybe_tmux(term_osc9_notify(message))
+
+
+def write_osc777_notify(title: str, message: str) -> None:
+    write_maybe_tmux(term_osc777_notify(title, message))
+
+
+def write_osc99_notify(title: str, message: str, notif_id: str) -> None:
+    write_maybe_tmux(
+        f"{Codes.OSC}99;i={notif_id}:d=0:p=title:o=unfocused;{title}{Codes.ST}"
+    )
+    write_maybe_tmux(
+        f"{Codes.OSC}99;i={notif_id}:d=1:p=body:o=unfocused;{message}{Codes.ST}"
+    )
+
+
 def write_osc_shell_integration():
     # OSC 1337 ; ShellIntegrationVersion=[Pn] ; [Ps] ST
     write_osc_cmd("ShellIntegrationVersion=15;shell=xonsh")
