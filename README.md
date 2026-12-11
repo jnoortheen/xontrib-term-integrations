@@ -8,6 +8,7 @@ The following terminal emulators are supported
 - [kitty](https://sw.kovidgoyal.net/kitty/shell-integration/)
 - [WezTerm](https://wezfurlong.org/wezterm/shell-integration.html) with CWD; Input, Output, and Prompt zones; and User Vars for tracking additional shell state
 - [Ghostty](https://ghostty.org/docs/features/shell-integration)
+- [VS Code](https://code.visualstudio.com/docs/terminal/shell-integration) (OSC 633 prompt, continuation prompt, command line, exit status, and CWD tracking)
 
 **Note**: If identifying current terminal fails, `iTerm2` hooks are loaded.
 
@@ -57,7 +58,7 @@ Long-running command duration reporting and terminal OSC desktop notifications a
 - **Terminal notifications**: When a command finishes after more than `$XONTRIB_CD_LONG_DURATION` seconds, a desktop notification is emitted via the terminal's OSC protocol (set `$XONTRIB_CD_TRIGGER_NOTIFICATION = False` to disable):
   - **Kitty**: OSC 99 with `o=unfocused` (only shown when the terminal window is unfocused)
   - **Ghostty & WezTerm**: OSC 777 (`notify;title;message`)
-  - **iTerm2 & generic fallback**: OSC 9 (`title -> message`)
+  - **iTerm2, VS Code, & generic fallback**: OSC 9 (`title -> message`)
   - **tmux**: Automatically wrapped in DCS passthrough when `$TMUX` is set (requires `set -g allow-passthrough on` in `tmux.conf`).
 
 ## Contributing

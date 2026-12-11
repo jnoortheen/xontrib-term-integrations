@@ -47,6 +47,26 @@ def term_osc7_cmd(code):
     return f"{Codes.OSC}7;{code}{Codes.ST}"
 
 
+def escape_osc633_value(value: str) -> str:
+    """Escape a value for VS Code OSC 633 E/P sequences."""
+    out = []
+    for ch in value:
+        code = ord(ch)
+        if ch == "\\":
+            out.append("\\\\")
+        elif ch == ";":
+            out.append("\\x3b")
+        elif code < 0x20:
+            out.append(f"\\x{code:02x}")
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def term_osc633(code: str) -> str:
+    return f"{Codes.OSC}633;{code}{Codes.BEL}"
+
+
 def term_dcs_cmd(code):
     return f"{Codes.DCS}{code}{Codes.ST}"
 
@@ -84,6 +104,10 @@ def write_osc_cmd(code):
 
 def write_osc7_cmd(code):
     return write_to_out(term_osc7_cmd(code))
+
+
+def write_osc633(code: str) -> None:
+    write_to_out(term_osc633(code))
 
 
 def write_dcs_cmd(code):

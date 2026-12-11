@@ -34,6 +34,8 @@ if env.get("XONSH_INTERACTIVE", False):
             or ("ghostty" in TERM_PROGRAM)
         ):
             import xontrib_term_integrations.ghostty  # noqa
+        elif "vscode" in TERM_PROGRAM:
+            import xontrib_term_integrations.vscode  # noqa
         else:
             # fallback
             # if "iTerm" in os.getenv("TERM_PROGRAM", ""):

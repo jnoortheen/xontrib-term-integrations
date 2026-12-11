@@ -331,6 +331,7 @@ class TermIntegrationLoadingTests(unittest.TestCase):
             "xontrib_term_integrations.kitty",
             "xontrib_term_integrations.ghostty",
             "xontrib_term_integrations.wezterm",
+            "xontrib_term_integrations.vscode",
             "xontrib_term_integrations.iterm2",
         ]:
             sys.modules.pop(mod_name, None)
@@ -348,6 +349,7 @@ class TermIntegrationLoadingTests(unittest.TestCase):
             ("xterm-kitty", "", "", cmd_durations.notify_osc99),
             ("xterm-ghostty", "", "ghostty", cmd_durations.notify_osc777),
             ("xterm-256color", "", "WezTerm", cmd_durations.notify_osc777),
+            ("xterm-256color", "", "vscode", cmd_durations.notify_osc9),
             ("xterm-256color", "", "iTerm.app", cmd_durations.notify_osc9),
             ("xterm-256color", "", "unknown-term", cmd_durations.notify_osc9),
         ]

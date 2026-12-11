@@ -19,7 +19,7 @@ requires-python = ">=3.8"
 dependencies = ["xonsh>=0.14.0"]
 name = "xontrib-term-integrations"
 dynamic = ["version"]
-description = "Support shell integration, command durations, and OSC notifications for terminal programs iTerm2, Kitty, WezTerm, Ghostty..."
+description = "Support shell integration, command durations, and OSC notifications for terminal programs iTerm2, Kitty, WezTerm, Ghostty, VS Code..."
 readme = "README.md"
 keywords = ["xontrib", "xonsh"]
 classifiers = [
